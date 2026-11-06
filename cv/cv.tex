@@ -1,0 +1,178 @@
+% Build with: just cv   (xelatex; fonts are loaded from ./fonts)
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in,bottom=1.25in]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage[hidelinks,pdftitle={Samuel Hart Berman -- CV},pdfauthor={Samuel Hart Berman}]{hyperref}
+
+\setmainfont{Mulish-Regular.ttf}[
+  Path=./fonts/,
+  ItalicFont=Mulish-Italic.ttf,
+  BoldFont=Mulish-Regular.ttf,
+  BoldItalicFont=Mulish-Italic.ttf,
+]
+\newfontfamily\lightfont{Mulish-Light.ttf}[Path=./fonts/]
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\normalsize}{\fontsize{11pt}{15pt}\selectfont}
+\normalsize
+\raggedright
+\frenchspacing
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\raggedbottom
+\emergencystretch=2em
+
+% \ti{...} italic span
+\newcommand{\ti}[1]{\textit{#1}}
+
+% Section heading
+\newcommand{\sect}[1]{\par\vskip 16pt #1\par\nobreak\vskip 16pt\nobreak}
+
+% Experience-style entry: heading line, then body paragraph
+\newcommand{\entry}[2]{\needspace{5\baselineskip}#1\par\vskip 11pt #2\par\vskip 15pt}
+
+% Publication item (more air between entries)
+\newcommand{\pub}[1]{#1\par\vskip 16pt}
+
+% Single paragraph list item
+\newcommand{\li}[1]{#1\par\vskip 10pt}
+
+\begin{document}
+
+\vspace*{-16pt}
+{\lightfont\fontsize{15pt}{20pt}\selectfont Samuel Hart Berman\par}
+\vskip 6.5pt
+{\color[gray]{0.55}\hspace*{3.5pt}\rule{6.4in}{0.75pt}\par}
+\vskip 15.5pt
+
+\begin{minipage}[t]{3.4in}
+CONTACT\par\vskip 15pt
+Hobrechtstraße 29\par
+12047 Berlin\par
++49 176 23140881\par
+sam@hxrts.com
+\end{minipage}%
+\begin{minipage}[t]{3.1in}
+EDUCATION\par\vskip 15pt
+2010, Wesleyan University\par
+Bachelor of Arts, Majors in Chemistry,\par
+Molecular Biology \& Biochemistry,\par
+Molecular Biophysics Certificate
+\end{minipage}
+
+\vskip 25pt
+PROFESSIONAL EXPERIENCE\par\vskip 16pt
+
+\entry{2022–2024, Skip, Head of Product and Strategy}{Set order flow strategy and shift in organizational direction to cross-chain connectivity/UX. Brokered key strategic partnerships with the Cosmos Hub, Celestia, Osmosis, Keplr, Leap. Directed research on the security properties of Skip’s enshrined oracle and liquidity bridge architecture.}
+
+\entry{2022–2024, Timewave Labs, Co-Founder and Chief Strategy Officer}{Architectural direction for primary product lines: automated DAO treasury management and protocol-to-protocol lending. Established key partnerships including Neutron, Stride, Osmosis, AADAO, dYdX. Facilitated the merger of the Neutron and Duality protocols.}
+
+\entry{2020–2022, Interchain Foundation, Board of Management}{Led product strategy for the Cosmos Stack, responsible for negotiating product scope and delivery across all verticals. Product Manager for the x/gov, x/authz, x/feegrant, and x/groups modules. Co-developed Liquid Staking Module with Zaki Manian. Ran Cosmos Fee Market Working Group. Administered Interchain Funding Program and directed strategic investments into Celestia, Anoma, Penumbra. Lead author of the Cosmos Hub whitepaper.}
+
+\entry{2019, Vulcanze Inc., Scientist, Project Lead}{Drafted Ethereum 1.x fee market revision specification, EIP-1559. Co-authored Wireline manuscript, system architecture, market design, and monetary policy for decentralized microservice network.}
+
+\entry{2018–2019, Monadic, Scientist, Strategy Consultant}{Published Whitepaper, \ti{Open Source Coin}, A. Sellier, E. Diakomichalis, J. Haydon. March 2019. Initiated on-chain voting research. Product strategy for the peer-to-peer programming language, creative direction of radicle.xyz website \& brand.}
+
+\entry{2017, ConsenSys, Strategy Consultant}{Product strategy for off-chain API service extending WolframAlpha data offerings for prospective partnership between Wolfram Research \& ConsenSys.}
+
+\entry{2017, FOAM, Scientific Consultant}{Co-authored manuscript for trustless time synchronization and incentivized geospatial mesh network protocol. \ti{FOAM Technical Whitepaper}. May 2018. Foamspace Corp.}
+
+\entry{2014–present, Avant.org, Founder, Editor-in-chief}{Online magazine for critical interdisciplinary scholarship. Essays syndicated by Oxford University Center for Effective Altruism \& Rhizome.org. Organized events with MoMA PS1, Transmediale, LEAP Berlin, New York Ecology Center \& The School for Poetic Computation.}
+
+\entry{2013–2014, Museum of Modern Art PS1, Installation Manager}{Oversaw the installation of large-scale temporary sculpture projects. Assisted in the production of \ti{Warmup}, PS1’s summer experimental concert series.}
+
+\sect{LABORATORY RESEARCH}
+
+\entry{2016–2018, Memorial Sloan Kettering, Sadelain Group}{Developed methodology for the identification of single \& combinatorial chimeric antigen receptor candidates. Applied surface proteomics \& RNA differential expression analysis toward pre-clinical optimization of therapeutic targets. Technology now in clinical trials led by Takeda Pharmaceuticals.}
+
+\entry{2015, Memorial Sloan Kettering, Filho Group}{Evolutionary decomposition of heterogeneous \& metastatic cancers. Genomic analyses of previously-uncharacterized cancer types. Developed bioinformatic analysis infrastructure for high-throughput sequencing pipelines.}
+
+\entry{2011–2014, Memorial Sloan Kettering, Brennan Group}{Bioinformatic \& genomic investigation of neurological \& renal cancers, contributions to The Cancer Genome Atlas, including RNA-Seq characterization of intragenic rearrangements \& splice variation in glioblastoma. Performed mouse model experiments to determine tumor heterogeneity via single cell variation. Experimental design \& statistical consultation for Oncology \& Pathogenesis department.}
+
+\entry{2009–2011, Wesleyan University, Beveridge Group}{Mapped protein configuration free energy space by computing hydrogen protection factors via molecular dynamics simulation. Assessed metadynamics enhanced sampling techniques using experimental proton exchange data.}
+
+\sect{SELECTED TECHNICAL PUBLICATIONS (\href{https://scholar.google.com/citations?user=9Jhj4pwAAAAJ&hl=en}{\underline{20 on Google Scholar}})}
+
+\pub{\ti{The Somatic Genomic Landscape of Glioblastoma}. Cell. 10 Oct. 2013 (Vol. 155, Issue 2, pp. 462-477). C. W. Brennan, R. Verhaak,… S. H. Berman (10/58)… L. Chin. [Cited by 4878]}
+
+\pub{\ti{Integrating Proteomics and Transcriptomics for Systematic Combinatorial Chimeric Antigen Receptor Therapy} of AML. Cancer Cell. 9 Oct. 2017. (Vol. 32, Issue 4, pp. 506-519). Fabiana Perna, S. H. Berman (2/9)... M. Sadelain. [Cited 272]}
+
+\pub{\ti{Integrating Proteomics and Transcriptomics for Systematic Combinatorial Chimeric Antigen Receptor Therapy} of AML. Cancer Cell. Oct. 2017. 32 (4), 506-519. F. Perna, S. H. Berman, R. K. Soni, J. Mansilla-Soto, J. Eyquem, M. Hamieh, R. Hendrickson, C. W. Brennan, M. Sadelain. [Cited 252]}
+
+\sect{INTERVIEWS, WRITING, EDITING}
+
+\li{2023-2024 regular guest rotation on the Bell Curve Podcast, Blockworks}
+\li{2024, \ti{Crypto’s Three-Body Problem}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
+\li{2024, \ti{Sam Hart on Kudzu}, Taschen: On NFTs}
+\li{2024, \ti{How Slinky Can Prevent Oracle Manipulation Attacks}, co-authored with Marc Graczyk, Maghnus Mareneck.}
+\li{2024, \ti{Cosmos. Ethereum. EigenLayer}, co-authored with EigenLayer team}
+\li{2023, \ti{Accountability Along the Transaction Supply Chain}, Skip Ideas}
+\li{2023, \ti{x/builder: The first Sovereign MEV module for protocol-owned building}, co-authored with Barry Plunkett, David Terpay, Aleksandr Bezobchuk, Skip Ideas}
+\li{2023, \ti{The Sovereign MEV Toolkit}, co-authored with Barry Plunkett, Elijah Fox, Skip Ideas}
+\li{2023, The Power of Community Curation, interviewed by María Paula Fernández, Right Click Save}
+\li{2022, \ti{The Cosmos Hub}. co-authored with Zaki Manian, Ethan Buchman, Max Einhorn, Jehan Tremback, Youssef Amrani, David Feiock, Jack Zampolin, Udit Vira, Sacha Saint-Leger, Kristi Poldsam, Jelena Djuric.}
+\li{2022, \ti{Curating Value Exchange: Presentation + Q\&A with Hito Steyerl}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
+\li{2022, \ti{Sam Hart}, interviewed by Brian Droitcour, Outland}
+\li{2021, \ti{Positive Sum Worlds: The Remaking of Public Goods}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
+\li{2021, \ti{The Cosmos Hub is a Port City}, co-authored with Ethan Buchman}
+\li{2020, Crypto Social Coordination, Toby Shorin, Laura Lotti, Bankless.com}
+\li{2020, \ti{Squad Wealth}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
+\li{2019, \ti{Headless Brands}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
+\li{2018, On \ti{Cybernetic Publishing}, User-Agent, Edited by Anastasia Kubrak}
+\li{2018, \ti{Art on the Blockchain}, conversation with Ruth Catlow}
+\li{2017, \ti{Bot Ecology}, conversation with Francis Tseng, Eyebeam, NY}
+\li{2015, \ti{Watch This Space}, edited by Francesca Gavin, Pentagram}
+\li{2014–2016, Edited 40+ essays published with Avant.org}
+
+\sect{LECTURES, PRESENTATIONS}
+
+\li{2023, \ti{Shared Security Panel: Cosmos Hub, Babylon, Celestia}. Cosmoverse, Istanbul}
+\li{2023, \ti{The Blockspace Expo}. Protocol Berg, Berlin}
+\li{2023, \ti{The Nature of the Protocol}. Protocol Berg, Berlin}
+\li{2023, \ti{Experimental Fee Markets for App Chains}. Columbia CryptoEconomics Workshop, New York}
+\li{2023, \ti{A Journey Into the Cosmos: Fat Apps and User Adoption}. Permissionless II. Austin}
+\li{2023, \ti{Accountability Along the Transaction Supply Chain}. Anoma Intents Day, Palo Alto}
+\li{2023, \ti{PBS and Beyond}. MEVday. Paris}
+\li{2023, \ti{Multichain: Going Beyond Cosmos}. Awesomwasm. Berlin}
+\li{2023, \ti{ICS, Mesh, IBC \& Privacy}. ZKV Presents: Privacy in Cosmos. Prague}
+\li{2023, \ti{The Future of MEV in Cosmos}, Gateway. Prague}
+\li{2022, \ti{ATOM 2.0 Panel}. Cosmoverse. Medellín}
+\li{2022, \ti{Cosmos MEV Panel}, Validator Commons Meetup. Medellín}
+\li{2022, \ti{Exchange Values}, organized by Hito Hito Steyerl and the Department of Decentralization, Bundeskunsthalle, Bonn}
+\li{2021, \ti{Iskra Delta Network Identity}. Ljubljana Biennale of the Graphic Arts, Ljubljana}
+\li{2021, \ti{Artificial Scarcity}. Art Fair Philippines, Manila (presented online)}
+\li{2021, \ti{Decentralized Art Panel}. ETHBerlin, Berlin}
+\li{2019, \ti{The Erotics of Infrastructure: Evolution \& Institution}, Kunst Werke, Berlin}
+\li{2018, \ti{Social Architectures}, Harvard Berkman Klein Center for Internet \& Society, Cambridge}
+\li{2018, \ti{Social Organism}, Gray Area Foundation, San Francisco}
+\li{2018, \ti{Decentralization as Texture}, Trust, Berlin}
+\li{2018, \ti{Artificial Scarcity}, MIT Media Lab, Cambridge}
+\li{2017, \ti{People Pie Pool} by Brian Belott, Performa 2017, Abrons Arts Center, New York}
+\li{2017, \ti{Art at the Boundaries of Computation}, Babycastles, New York}
+\li{2017, \ti{Open Source Feeds}, with Max Fowler, Pioneer Works, New York}
+\li{2016, \ti{Cybersecurity}, with Charles Broskoski \& Francis Tseng, 47 Canal, New York}
+\li{2016, \ti{Engineered Ecology}, with Chris Woebken, Lower East Side Ecology Center, New York}
+\li{2014, \ti{Artists \& Brands: Rules of Engagement}, with Julia Kaganskiy, NEW INC, New York}
+
+\sect{SELECTED EXHIBITIONS, CURATION, CRITICISM}
+
+\li{2023, \ti{Exquisite Corpse}, co-developed with Burak Arikan. prompts.studio}
+\li{2022, \ti{Ethereal Presence: NFTs and the Theater of Risk}, criticism by A.V. Marraccini, Artforum}
+\li{2019, der \ti{zyklus: formenverwandler}, co-curated with Harm van den Dorpel \& Kei Kreutler, Full Node, Berlin}
+\li{2019, \ti{Web of Trust}, co-organized technical presentation series, Trust, Berlin}
+\li{2019, \ti{RadicalxChange}, co-organized Arts Track, Detroit}
+\li{2018, \ti{Internet Archive Decentralized Web Summit}, co-organized \ti{Arts Track} with Mindy Seu, San Francisco Mint, San Francisco}
+\li{2018, \ti{Proof of Work} by Simon Denny, artist, Schinkel Pavillon, Berlin}
+\li{2018, \ti{Secrets at Mediacity Seoul}, co-curated with Sarah Hamerman, commissioned by Monoskop, Seoul}
+\li{2018, \ti{Peer-to-Peer Web New York}, co-organized with New Computers, The School for Poetic Computation, New York}
+\li{2017–2018, Ethereal Summit, curator, San Francisco \& New York}
+\li{2017, \ti{Cybernetics Conference}, co-organized with the Cybernetics Library, Prime Produce, New York}
+\li{2017, \ti{Trust and Believe}, co-curated with Paul Soulellis \& Norah Khan, Eyebeam, New York}
+\li{2016, \ti{Åzone Futures Market}, artist, Guggenheim Museum, New York}
+
+\end{document}

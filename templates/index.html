@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ config.title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=Quattrocento+Sans:400,400i,700,700i&amp;subset=latin-ext" rel="stylesheet">
+  <link href="{{ get_url(path='style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <main>
+    {%- for s in section.extra.sections %}
+    <div class="{{ s.width }}">
+      <h2>{{ s.title }}</h2>
+      {{ s.body | markdown | safe }}
+    </div>
+    {%- endfor %}
+  </main>
+</body>
+</html>

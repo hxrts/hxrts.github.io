@@ -1,21 +1,48 @@
 default:
     @just --list
 
-# Build the CV pdf from cv/cv.tex into static/assets
+# Build the CV pdf from cv/cv.tex into static/assets (full log in .cache/cv/cv.log)
 cv:
-    mkdir -p .cache/cv
-    cd cv && SOURCE_DATE_EPOCH=0 xelatex -interaction=nonstopmode -halt-on-error -output-directory=../.cache/cv cv.tex
-    mkdir -p static/assets
-    cp .cache/cv/cv.pdf static/assets/SHB_CV.pdf
+    #!/usr/bin/env bash
+    set -uo pipefail
+    mkdir -p .cache/cv static/assets
+    if (cd cv && SOURCE_DATE_EPOCH=0 xelatex -interaction=nonstopmode -halt-on-error \
+          -output-directory=../.cache/cv cv.tex) > .cache/cv/cv.log 2>&1; then
+      cp .cache/cv/cv.pdf static/assets/SHB_CV.pdf
+      pages=$(grep -o '([0-9]* pages\?)' .cache/cv/cv.log | tail -1 | tr -d '()')
+      printf '  %-5s  built, %s\n' cv "${pages:-ok}"
+    else
+      printf '  %-5s  FAILED (full log: .cache/cv/cv.log)\n' cv
+      grep -E -A4 '^!' .cache/cv/cv.log | sed 's/^/         /' | head -20
+      exit 1
+    fi
 
 # Serve the site locally with live reload; rebuilds the CV when cv/ changes
-serve: cv
+serve:
     #!/usr/bin/env bash
-    set -euo pipefail
-    watchexec --watch cv --exts tex --no-vcs-ignore -- just cv &
+    set -uo pipefail
+    # First free port from 1111 up (another dev server may already hold 1111)
+    port=${PORT:-1111}
+    while (exec 3<>/dev/tcp/127.0.0.1/$port) 2>/dev/null; do port=$((port+1)); done
+    echo
+    just cv || true
+    # Rebuild the CV whenever a .tex file changes (quiet; `just cv` prints one line)
+    watchexec --quiet --postpone --watch cv --exts tex --no-vcs-ignore -- just cv &
     watcher=$!
     trap 'kill $watcher 2>/dev/null || true' EXIT
-    zola serve
+    trap 'exit 0' INT TERM
+    # Reformat zola's chatter into the same "  label  message" style
+    zola serve --port "$port" 2>&1 | awk -v port="$port" '
+      function out(l, m) { printf "  %-5s  %s\n", l, m; fflush() }
+      /^Web server is available at/ { out("site", "http://127.0.0.1:" port); out("", "ctrl-c to stop"); next }
+      /^Done in/                    { sub(/^Done in /, ""); sub(/\.$/, ""); out("site", (seen++ ? "rebuilt in " : "built in ") $0); next }
+      /^Change detected/            { next }
+      /^(Building site|-> Creating|Listening for changes|Press Ctrl\+C)/ { next }
+      /^-> (Static file|Template|Sass|Content|Config)[^ ]* ?(file )?changed/ { n=split($0, a, "/"); out("site", "changed: " a[n]); next }
+      /^Reloading/                  { next }
+      /^$/                          { next }
+      { out("site", $0) }
+    '
 
 # Build the site (including the CV) into ./public
 build: cv

@@ -1,7 +1,7 @@
 % Build with: just cv   (xelatex; fonts are loaded from ./fonts)
 \documentclass[11pt]{article}
 
-\usepackage[letterpaper,margin=1in,bottom=1.25in]{geometry}
+\usepackage[letterpaper,margin=1in]{geometry}
 \usepackage{fontspec}
 \usepackage{xcolor}
 \usepackage{needspace}
@@ -26,18 +26,32 @@
 \exhyphenpenalty=10000
 \raggedbottom
 \emergencystretch=2em
+% Never leave a single line of a paragraph stranded at the top/bottom of a page
+\clubpenalty=10000
+\widowpenalty=10000
 
 % \ti{...} italic span
 \newcommand{\ti}[1]{\textit{#1}}
 
 % Section heading
-\newcommand{\sect}[1]{\par\vskip 16pt #1\par\nobreak\vskip 16pt\nobreak}
+% Section headings: \nobreak after the heading keeps it glued to the first
+% item of its section, so a heading is never stranded at the bottom of a page
+% (the heading moves to the next page together with that item).
+% Spacing scale: 30pt before a section (trailing item skip is cancelled so the
+% gap is identical wherever the section follows), 16pt heading -> content,
+% 15pt between entries/publications, 10pt between one-line list items,
+% 8pt entry title -> description.
+\newcommand{\sect}[1]{\par\ifdim\lastskip>0pt\vskip-\lastskip\fi\vskip 30pt #1\par\nobreak\vskip 16pt\nobreak}
 
-% Experience-style entry: heading line, then body paragraph
-\newcommand{\entry}[2]{\needspace{5\baselineskip}#1\par\vskip 11pt #2\par\vskip 15pt}
+% Entry: title line + description. The whole block is one unbreakable box, so
+% a page break can never fall between title and description; if it doesn't fit,
+% the block moves to the next page together.  Title -> description gap: 8pt.
+% \vtop (not \vbox) so the box's reference point is its first baseline: spacing
+% above an entry then matches spacing above an ordinary line.
+\newcommand{\entry}[2]{\par\vtop{#1\par\nobreak\vskip 8pt\nobreak #2\par}\prevdepth=\dp\strutbox \vskip 15pt}
 
 % Publication item (more air between entries)
-\newcommand{\pub}[1]{#1\par\vskip 16pt}
+\newcommand{\pub}[1]{#1\par\vskip 15pt}
 
 % Single paragraph list item
 \newcommand{\li}[1]{#1\par\vskip 10pt}
@@ -51,22 +65,21 @@
 \vskip 15.5pt
 
 \begin{minipage}[t]{3.4in}
-CONTACT\par\vskip 15pt
+CONTACT\par\vskip 16pt
 Hobrechtstraße 29\par
 12047 Berlin\par
 +49 176 23140881\par
 sam@hxrts.com
 \end{minipage}%
 \begin{minipage}[t]{3.1in}
-EDUCATION\par\vskip 15pt
+EDUCATION\par\vskip 16pt
 2010, Wesleyan University\par
 Bachelor of Arts, Majors in Chemistry,\par
 Molecular Biology \& Biochemistry,\par
 Molecular Biophysics Certificate
 \end{minipage}
 
-\vskip 25pt
-PROFESSIONAL EXPERIENCE\par\vskip 16pt
+\sect{PROFESSIONAL EXPERIENCE}
 
 \entry{2022–2024, Skip, Head of Product and Strategy}{Set order flow strategy and shift in organizational direction to cross-chain connectivity/UX. Brokered key strategic partnerships with the Cosmos Hub, Celestia, Osmosis, Keplr, Leap. Directed research on the security properties of Skip’s enshrined oracle and liquidity bridge architecture.}
 
@@ -109,6 +122,7 @@ PROFESSIONAL EXPERIENCE\par\vskip 16pt
 \sect{INTERVIEWS, WRITING, EDITING}
 
 \li{2025, \ti{Other Internet 2018–2024}, publisher, with Toby Shorin, Laura Lotti, Leïth Benkhedda, Other Internet}
+\li{2025, \ti{Why The Left Needs To Care About Crypto}, interviewed by Richard Hames, Novara FM}
 \li{2023–2024 regular guest rotation on the Bell Curve Podcast, Blockworks}
 \li{2024, \ti{Crypto’s Three-Body Problem}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
 \li{2024, \ti{Sam Hart on Kudzu}, Taschen: On NFTs}
@@ -167,6 +181,7 @@ PROFESSIONAL EXPERIENCE\par\vskip 16pt
 
 \li{2023, \ti{Exquisite Corpse}, co-developed with Burak Arikan. prompts.studio}
 \li{2022, \ti{Ethereal Presence: NFTs and the Theater of Risk}, criticism by A.V. Marraccini, Artforum}
+\li{2020, \ti{Cryptoeconomic Systems}, Program Committee}
 \li{2019, \ti{der zyklus: formenverwandler}, co-curated with Harm van den Dorpel \& Kei Kreutler, Full Node, Berlin}
 \li{2019, \ti{Web of Trust}, co-organized technical presentation series, Trust, Berlin}
 \li{2019, \ti{RadicalxChange}, co-organized Arts Track, Detroit}
@@ -175,8 +190,10 @@ PROFESSIONAL EXPERIENCE\par\vskip 16pt
 \li{2018, \ti{Secrets at Mediacity Seoul}, co-curated with Sarah Hamerman, commissioned by Monoskop, Seoul}
 \li{2018, \ti{Peer-to-Peer Web New York}, co-organized with New Computers, The School for Poetic Computation, New York}
 \li{2017–2018, \ti{Ethereal Summit}, curator, San Francisco \& New York}
+\li{2017, \ti{Øx}, exhibition of cryptographic art, curator, Avant.org \& Ethereal Summit}
 \li{2017, \ti{Cybernetics Conference}, co-organized with the Cybernetics Library, Prime Produce, New York}
 \li{2017, \ti{Trust and Believe}, co-curated with Paul Soulellis \& Norah Khan, Eyebeam, New York}
 \li{2016, \ti{Åzone Futures Market}, artist, Guggenheim Museum, New York}
+\li{2015, \ti{Sonic Research: Psychoacoustics Session I}, co-organized with Charles Eppley, ALLGOLD MoMA PS1 Print Shop, New York}
 
 \end{document}

@@ -1,20 +1,30 @@
 default:
     @just --list
 
-# Build the CV pdf from cv/cv.tex into static/assets (full log in .cache/cv/cv.log)
+# Build the CV: public pdf (no address/phone) into static/assets, and a private
+# pdf with ADDRESS/PHONE from .env into private/ (gitignored). Logs in .cache/cv/
 cv:
     #!/usr/bin/env bash
     set -uo pipefail
-    mkdir -p .cache/cv static/assets
-    if (cd cv && SOURCE_DATE_EPOCH=0 xelatex -interaction=nonstopmode -halt-on-error \
-          -output-directory=../.cache/cv cv.tex) > .cache/cv/cv.log 2>&1; then
-      cp .cache/cv/cv.pdf static/assets/SHB_CV.pdf
-      pages=$(grep -o '([0-9]* pages\?)' .cache/cv/cv.log | tail -1 | tr -d '()')
-      printf '  %-5s  built, %s\n' cv "${pages:-ok}"
+    mkdir -p .cache/cv static/assets private
+    build() { # name, preamble, dest
+      if (cd cv && SOURCE_DATE_EPOCH=0 xelatex -interaction=nonstopmode -halt-on-error \
+            -jobname="$1" -output-directory=../.cache/cv "$2\input{cv.tex}") > ".cache/cv/$1.log" 2>&1; then
+        cp ".cache/cv/$1.pdf" "$3"
+        pages=$(grep -o '([0-9]* pages\?)' ".cache/cv/$1.log" | tail -1 | tr -d '()')
+        printf '  %-5s  built %s, %s\n' cv "$1" "${pages:-ok}"
+      else
+        printf '  %-5s  %s FAILED (full log: .cache/cv/%s.log)\n' cv "$1" "$1"
+        grep -E -A4 '^!' ".cache/cv/$1.log" | sed 's/^/         /' | head -20
+        return 1
+      fi
+    }
+    build cv "" static/assets/SHB_CV.pdf || exit 1
+    if [ -f .env ]; then
+      set -a; . ./.env; set +a
+      build cv-private "\def\cvaddress{${ADDRESS:?ADDRESS missing in .env}}\def\cvphone{${PHONE:?PHONE missing in .env}}" private/SHB_CV.pdf || exit 1
     else
-      printf '  %-5s  FAILED (full log: .cache/cv/cv.log)\n' cv
-      grep -E -A4 '^!' .cache/cv/cv.log | sed 's/^/         /' | head -20
-      exit 1
+      printf '  %-5s  no .env, skipped private build\n' cv
     fi
 
 # Serve the site locally with live reload; rebuilds the CV when cv/ changes

@@ -20,14 +20,15 @@ homepage (hxrts.com) and CV.
 
 ## CV (`cv/cv.tex`)
 
+- `just cv` builds two PDFs: the public `static/assets/SHB_CV.pdf` (no address/phone, committed) and `private/SHB_CV.pdf` (gitignored) with `ADDRESS`/`PHONE` from `.env` injected as `\cvaddress`/`\cvphone`. Never put the address or phone in `cv.tex`.
 - `static/assets/SHB_CV.pdf` is generated from `cv/cv.tex` with xelatex (fonts in `cv/fonts`). Edit the `.tex`, never the PDF; rebuild with `just cv` and commit the regenerated PDF with the source.
 - Keep the CV at 6 pages unless content genuinely requires more. Check the rendered pages (pdftoppm/montage via `nix shell nixpkgs#poppler-utils nixpkgs#imagemagick`) after layout changes, not just the log.
 - Use the macros, not ad hoc spacing:
-  - `\sect{TITLE}`: section heading. Cancels the previous item's trailing skip, so the gap before every section is 30pt; heading to content is 16pt; it is glued to the first item so a heading is never stranded at the bottom of a page.
+  - `\sect{TITLE}`: section heading. Cancels the previous item's trailing skip, so the gap before every section is 30pt; heading to content is 12pt; it is glued to the first item so a heading is never stranded at the bottom of a page.
   - `\entry{title}{description}`: title line plus description in one unbreakable `\vtop`, so a page break never falls between them. Title to description 8pt, 15pt after.
   - `\pub{}` (publication, 15pt after) and `\li{}` (one-line item, 10pt after).
   - `\ti{}` for italics.
-- `CONTACT`/`EDUCATION` headings use the same 16pt heading-to-content gap as `\sect`.
+- `CONTACT`/`EDUCATION` headings use the same 12pt heading-to-content gap as `\sect`.
 - Spacing is a deliberate scale (see the comment above `\sect`); change the scale, not individual instances.
 - Citation counts in the publications section come from Google Scholar (profile user `9Jhj4pwAAAAJ`). Scholar blocks automated access with captchas; do not try to evade this. Ask the user for numbers or use OpenAlex/PubMed/Crossref.
 

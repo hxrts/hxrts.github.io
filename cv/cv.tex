@@ -1,4 +1,6 @@
 % Build with: just cv   (xelatex; fonts are loaded from ./fonts)
+% Public build omits address/phone. The private build (just cv) defines
+% \cvaddress and \cvphone from ADDRESS/PHONE in .env before \input{cv.tex}.
 \documentclass[11pt]{article}
 
 \usepackage[letterpaper,margin=1in]{geometry}
@@ -38,10 +40,10 @@
 % item of its section, so a heading is never stranded at the bottom of a page
 % (the heading moves to the next page together with that item).
 % Spacing scale: 30pt before a section (trailing item skip is cancelled so the
-% gap is identical wherever the section follows), 16pt heading -> content,
+% gap is identical wherever the section follows), 12pt heading -> content,
 % 15pt between entries/publications, 10pt between one-line list items,
 % 8pt entry title -> description.
-\newcommand{\sect}[1]{\par\ifdim\lastskip>0pt\vskip-\lastskip\fi\vskip 30pt #1\par\nobreak\vskip 16pt\nobreak}
+\newcommand{\sect}[1]{\par\ifdim\lastskip>0pt\vskip-\lastskip\fi\vskip 30pt #1\par\nobreak\vskip 12pt\nobreak}
 
 % Entry: title line + description. The whole block is one unbreakable box, so
 % a page break can never fall between title and description; if it doesn't fit,
@@ -65,14 +67,23 @@
 \vskip 15.5pt
 
 \begin{minipage}[t]{3.4in}
-CONTACT\par\vskip 16pt
-Hobrechtstraße 29\par
-12047 Berlin\par
-+49 176 23140881\par
-sam@hxrts.com
+CONTACT\par\vskip 12pt
+sam@hxrts.com\par
+\ifdefined\cvaddress
+  % Max width chosen so the address wraps onto two lines of similar length
+  {\hsize=1.45in \raggedright\cvaddress\par}
+\fi
+\ifdefined\cvphone\cvphone\par\fi
+\ifdefined\cvaddress\else
+  % "X –" centred in the width of "sam" to the width of "sam" so @hxrts lines up with the email
+  \setbox0\hbox{sam}\leavevmode\hbox to \wd0{X\hfil–\hfil}@hxrts\par
+  % Fills the lines the address/phone use in the private build
+  \vskip\baselineskip
+  \ti{Details upon request}\par
+\fi
 \end{minipage}%
 \begin{minipage}[t]{3.1in}
-EDUCATION\par\vskip 16pt
+EDUCATION\par\vskip 12pt
 2010, Wesleyan University\par
 Bachelor of Arts, Majors in Chemistry,\par
 Molecular Biology \& Biochemistry,\par
@@ -124,7 +135,7 @@ Molecular Biophysics Certificate
 \li{2025, \ti{Other Internet 2018–2024}, publisher, with Toby Shorin, Laura Lotti, Leïth Benkhedda, Other Internet}
 \li{2025, \ti{Why The Left Needs To Care About Crypto}, interviewed by Richard Hames, Novara FM}
 \li{2023–2024 regular guest rotation on the Bell Curve Podcast, Blockworks}
-\li{2024, \ti{Crypto’s Three-Body Problem}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
+\li{2024, \href{https://otherinter.net/research/three-body-problem}{\underline{\ti{Crypto’s Three-Body Problem}}}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
 \li{2024, \ti{Sam Hart on Kudzu}, Taschen: On NFTs}
 \li{2024, \ti{How Slinky Can Prevent Oracle Manipulation Attacks}, co-authored with Marc Graczyk, Maghnus Mareneck.}
 \li{2024, \ti{Cosmos. Ethereum. EigenLayer}, co-authored with EigenLayer team}
@@ -133,13 +144,14 @@ Molecular Biophysics Certificate
 \li{2023, \ti{The Sovereign MEV Toolkit}, co-authored with Barry Plunkett, Elijah Fox, Skip Ideas}
 \li{2023, \ti{The Power of Community Curation}, interviewed by María Paula Fernández, Right Click Save}
 \li{2022, \ti{The Cosmos Hub}, co-authored with Zaki Manian, Ethan Buchman, Max Einhorn, Jehan Tremback, Youssef Amrani, David Feiock, Jack Zampolin, Udit Vira, Sacha Saint-Leger, Kristi Poldsam, Jelena Djuric.}
-\li{2022, \ti{Curating Value Exchange: Presentation + Q\&A with Hito Steyerl}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
+\li{2022, \href{https://otherinter.net/research/curating-value-exchange/}{\underline{\ti{Curating Value Exchange: Presentation + Q\&A with Hito Steyerl}}}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
 \li{2022, \ti{Sam Hart}, interviewed by Brian Droitcour, Outland}
-\li{2021, \ti{Positive Sum Worlds: The Remaking of Public Goods}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
+\li{2021, \href{https://otherinter.net/research/positive-sum-worlds}{\underline{\ti{Positive Sum Worlds: The Remaking of Public Goods}}}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
 \li{2021, \ti{The Cosmos Hub is a Port City}, co-authored with Ethan Buchman}
 \li{2020, \ti{Crypto Social Coordination}, Toby Shorin, Laura Lotti, Bankless.com}
-\li{2020, \ti{Squad Wealth}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
-\li{2019, \ti{Headless Brands}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
+\li{2020, \href{https://otherinter.net/research/squad-wealth}{\underline{\ti{Squad Wealth}}}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
+\li{2020, \href{https://otherinter.net/research/market-protocol-fit}{\underline{\ti{Market-Protocol Fit}}}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
+\li{2019, \href{https://otherinter.net/research/headless-brands}{\underline{\ti{Headless Brands}}}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
 \li{2018, \ti{On Cybernetic Publishing}, User-Agent, Edited by Anastasia Kubrak}
 \li{2018, \ti{Art on the Blockchain}, conversation with Ruth Catlow}
 \li{2017, \ti{Bot Ecology}, conversation with Francis Tseng, Eyebeam, NY}
@@ -166,7 +178,7 @@ Molecular Biophysics Certificate
 \li{2021, \ti{Decentralized Art Panel}. ETHBerlin, Berlin}
 \li{2019, \ti{The Erotics of Infrastructure: Evolution \& Institution}. Kunst Werke, Berlin}
 \li{2018, \ti{Social Architectures}. Harvard Berkman Klein Center for Internet \& Society, Cambridge}
-\li{2018, \ti{Social Organism}. Gray Area Foundation, San Francisco}
+\li{2018, \ti{Social Organism}. Gray Area Festival, San Francisco}
 \li{2018, \ti{Decentralization as Texture}. Trust, Berlin}
 \li{2018, \ti{Artificial Scarcity}. MIT Media Lab, Cambridge}
 \li{2017, \ti{People Pie Pool} by Brian Belott, Performa 2017, Abrons Arts Center, New York}

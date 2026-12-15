@@ -7,34 +7,35 @@ title = "INFORMATION"
 width = "narrow"
 body = """
 - [Email](mailto:sam@hxrts.com?subject=message%20via%20hxrts.com)
-- [CV](/assets/SHB_CV.pdf)
 - [X](http://x.com/hxrts)
-- [Bluesky](https://bsky.app/profile/hxrts.bsky.social)
 - [Are.na](https://www.are.na/sam-hart)
 - [Github](https://github.com/hxrts)
+- [CV](/assets/SHB_CV.pdf)
 """
 
 [[extra.sections]]
-title = "LIBRARY"
+title = "ABOUT"
 width = "wide"
 body = """
-- [Cybernetics Library](http://library.trust.support/)
-"""
+Sam Hart is a researcher and builder interested in complex systems and their social conditions. Sam has designed and deployed distributed protocols and market mechanisms, led the development of a multi-billion dollar crypto economy, and turned original research in distributed systems and genomics into commercial products.
 
-[[extra.sections]]
-title = "PUBLISHING"
-width = "narrow"
-body = """
-- [Other Internet 2018–2024](https://otherinternet.metalabel.com/other-internet-book)
-- [Web of Trust](https://weboftru.st/)
 """
 
 [[extra.sections]]
 title = "PROJECTS"
+width = "narrow"
+body = """
+- [Web of Trust](https://weboftru.st/)
+- [Cybernetics Library](http://library.trust.support/)
+- [Other Internet 2018–2024](https://otherinternet.metalabel.com/other-internet-book)
+"""
+
+[[extra.sections]]
+title = "PAST"
 width = "wide"
 body = """
-- [Aura](https://weboftru.st/post/p2p-resilience/)
-- [Telltale](https://weboftru.st/post/telltale/)
-- [Jacquard](https://weboftru.st/post/jacquard/)
+- Co-founder, [Timewave](https://timewave.computer/) (Sunset)
+- Head of Product and Strategy, Skip (Aquired)
+- Board of Management, Interchain Foundation
 """
 +++

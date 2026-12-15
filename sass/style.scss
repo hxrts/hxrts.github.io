@@ -68,6 +68,7 @@ main {
 
   div {
     display: inline-grid;
+    align-content: start; /* keep rows at the top instead of stretching them */
     text-align: left;
     height: 17em;
   }
@@ -78,6 +79,13 @@ main {
 
   .wide {
     width: 550px;
+
+    /* Text measure: about the width of the longest list line
+       ("Board of Management, Interchain Foundation"); the column itself
+       stays 550px so the grid doesn't move. */
+    > p {
+      max-width: 23em;
+    }
   }
 
   em {
@@ -108,6 +116,19 @@ main {
 
   p {
     font-size: 14px;
+    margin: 0.5em 0 0 0; /* same gap as between list items */
+  }
+
+  /* First paragraph starts where the first list item does (measured
+     against the absolutely positioned ul in a rendered page). */
+  h2 + p {
+    margin-top: 1.45em;
+  }
+
+  /* A list after text flows below it instead of being pinned to the top */
+  p ~ ul {
+    position: static;
+    margin-top: 0.5em;
   }
 
   ul {
@@ -146,6 +167,10 @@ main {
     ul {
       position: initial;
       margin-top: 1.2em;
+    }
+
+    h2 + p {
+      margin-top: 1.35em; /* matches first list item position */
     }
   }
 }

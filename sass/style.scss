@@ -154,6 +154,14 @@ main {
 
 @media screen and (max-width: 1082px) {
   main {
+    /* Single column: flex so ABOUT can be moved to the top */
+    display: flex;
+    flex-direction: column;
+
+    .section-about {
+      order: -1;
+    }
+
     div {
       display: block;
       height: inherit;

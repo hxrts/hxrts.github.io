@@ -15,7 +15,7 @@
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">◑</button>
   <main>
     {%- for s in section.extra.sections %}
-    <div class="{{ s.width }}">
+    <div class="{{ s.width }} section-{{ s.title | slugify }}">
       <h2>{{ s.title }}</h2>
       {{ s.body | markdown | safe }}
     </div>

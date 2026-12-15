@@ -40,10 +40,10 @@
 % item of its section, so a heading is never stranded at the bottom of a page
 % (the heading moves to the next page together with that item).
 % Spacing scale: 30pt before a section (trailing item skip is cancelled so the
-% gap is identical wherever the section follows), 12pt heading -> content,
+% gap is identical wherever the section follows), 8pt heading -> content,
 % 15pt between entries/publications, 10pt between one-line list items,
 % 8pt entry title -> description.
-\newcommand{\sect}[1]{\par\ifdim\lastskip>0pt\vskip-\lastskip\fi\vskip 30pt #1\par\nobreak\vskip 12pt\nobreak}
+\newcommand{\sect}[1]{\par\ifdim\lastskip>0pt\vskip-\lastskip\fi\vskip 30pt #1\par\nobreak\vskip 8pt\nobreak}
 
 % Entry: title line + description. The whole block is one unbreakable box, so
 % a page break can never fall between title and description; if it doesn't fit,
@@ -67,7 +67,7 @@
 \vskip 15.5pt
 
 \begin{minipage}[t]{3.4in}
-CONTACT\par\vskip 12pt
+CONTACT\par\vskip 8pt
 sam@hxrts.com\par
 \ifdefined\cvaddress
   % Max width chosen so the address wraps onto two lines of similar length
@@ -83,7 +83,7 @@ sam@hxrts.com\par
 \fi
 \end{minipage}%
 \begin{minipage}[t]{3.1in}
-EDUCATION\par\vskip 12pt
+EDUCATION\par\vskip 8pt
 2010, Wesleyan University\par
 Bachelor of Arts, Majors in Chemistry,\par
 Molecular Biology \& Biochemistry,\par
@@ -92,9 +92,9 @@ Molecular Biophysics Certificate
 
 \sect{PROFESSIONAL EXPERIENCE}
 
-\entry{2022–2024, Skip, Head of Product and Strategy}{Set order flow strategy and shift in organizational direction to cross-chain connectivity/UX. Brokered key strategic partnerships with the Cosmos Hub, Celestia, Osmosis, Keplr, Leap. Directed research on the security properties of Skip’s enshrined oracle and liquidity bridge architecture.}
+\entry{2022–2025, Timewave Labs, Co-Founder}{Owned product architecture and led the engineering team. Built Valence, a zero-knowledge cross-chain execution environment for trust-minimized multi-party programs. Use-cases included trustless distributed workflows, automated treasury management, and protocol-to-protocol lending.}
 
-\entry{2022–2024, Timewave Labs, Co-Founder and Chief Strategy Officer}{Architectural direction for primary product lines: automated DAO treasury management and protocol-to-protocol lending. Established key partnerships including Neutron, Stride, Osmosis, AADAO, dYdX. Facilitated the merger of the Neutron and Duality protocols.}
+\entry{2022–2024, Skip, Head of Product and Strategy}{Set order flow strategy and shift in organizational direction to cross-chain connectivity/UX. Brokered key strategic partnerships with the Cosmos Hub, Celestia, Osmosis, Keplr, Leap. Directed research on the security properties of Skip’s enshrined oracle and liquidity bridge architecture.}
 
 \entry{2020–2022, Interchain Foundation, Board of Management}{Led product strategy for the Cosmos Stack, responsible for negotiating product scope and delivery across all verticals. Product Manager for the x/gov, x/authz, x/feegrant, and x/groups modules. Co-developed Liquid Staking Module with Zaki Manian. Ran Cosmos Fee Market Working Group. Administered Interchain Funding Program and directed strategic investments into Celestia, Anoma, Penumbra. Lead author of the Cosmos Hub whitepaper.}
 
@@ -157,7 +157,6 @@ Molecular Biophysics Certificate
 \li{2022, \href{https://web.archive.org/web/20220523083241/https://outland.art/sam-hart/}{\underline{\ti{Sam Hart}}}, interviewed by Brian Droitcour, Outland}
 \li{2021, \href{https://otherinter.net/research/positive-sum-worlds}{\underline{\ti{Positive Sum Worlds: The Remaking of Public Goods}}}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
 \li{2021, \ti{The Cosmos Hub is a Port City}, co-authored with Ethan Buchman}
-\li{2020, \ti{Crypto Social Coordination}, Toby Shorin, Laura Lotti, Bankless.com}
 \li{2020, \href{https://otherinter.net/research/squad-wealth}{\underline{\ti{Squad Wealth}}}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
 \li{2020, \href{https://otherinter.net/research/market-protocol-fit}{\underline{\ti{Market-Protocol Fit}}}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
 \li{2019, \href{https://otherinter.net/research/headless-brands}{\underline{\ti{Headless Brands}}}, co-authored with Toby Shorin, Laura Lotti, Other Internet}
